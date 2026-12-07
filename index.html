@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Erfan Khalaji</title>
-<meta name="description" content="Erfan Khalaji, applied AI scientist. Computer vision, generative AI and ML systems from research prototype to production.">
+<meta name="description" content="Erfan Khalaji, applied AI scientist. Computer vision and multimodal ML on foundation models, from research to production.">
 <meta property="og:title" content="Erfan Khalaji">
-<meta property="og:description" content="Applied AI scientist. Computer vision, generative AI and ML systems from research prototype to production.">
+<meta property="og:description" content="Applied AI scientist. Computer vision and multimodal ML on foundation models, from research to production.">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230b0c0e'/><text x='3' y='12' font-family='monospace' font-size='11' fill='%237fb2e5'>❯</text></svg>">
@@ -177,7 +177,7 @@
   <div>
     <h1>Erfan Khalaji</h1>
     <p class="title">Applied AI Scientist</p>
-    <p>I build machine learning systems and take them all the way to production: computer vision, generative AI and the evaluation and platform work that makes them trustworthy. Currently leading ML for a patented sprayer-mounted camera system running on 1.5M+ acres.</p>
+    <p>I take machine learning from research to production: computer vision built on foundation models, the evaluation that makes results trustworthy, and the platform underneath. I lead ML for SWAT CAM, a patented, award-winning sprayer-mounted camera system running on 1.5 to 2 million acres a year.</p>
     <ul class="links">
       <li><span>github</span> <a href="https://github.com/erfan-khalaji">erfan-khalaji</a></li>
       <li><span>linkedin</span> <a href="https://www.linkedin.com/in/erfan-khalaji">erfan-khalaji</a></li>
@@ -190,19 +190,19 @@
 
 <dl class="facts" aria-label="Quick facts">
   <dt>role</dt><dd>AI Scientist, Croptimistic Technology</dd>
-  <dt>focus</dt><dd>computer vision · foundation-model distillation · evaluation · GenAI systems</dd>
+  <dt>focus</dt><dd>computer vision · foundation-model distillation · evaluation · ranking · LLM agents</dd>
   <dt>stack</dt><dd>Python, PyTorch, C++, CUDA · FastAPI · Docker, AWS · MLflow, DVC</dd>
-  <dt>scale</dt><dd>50M+ inferences/month · 9 crops · 1.5M+ acres</dd>
-  <dt>now</dt><dd>GPU kernels and distributed training, on the side</dd>
-  <dt>location</dt><dd>Edmonton, Canada · open to remote</dd>
+  <dt>scale</dt><dd>50–60M inferences/month · 10+ crops · 1.5–2M acres/year</dd>
+  <dt>now</dt><dd>building an LLM agent over SEC filings, on the side</dd>
+  <dt>location</dt><dd>Sudbury, Ontario · open to relocating</dd>
 </dl>
 
 <section id="about" class="about">
   <h2>about</h2>
   <ul>
-    <li><b>4+ years in industry, 3+ in research.</b> Shipped ML in agriculture, radiology and accessibility, and published in peer-reviewed journals along the way.</li>
-    <li><b>From hand-crafted features to foundation models.</b> Took one production vision stack from colour and shape features with gradient boosting to distilled DINOv3 segmentation across 9 crops.</li>
-    <li><b>Evaluation is the product.</b> Leakage-free splits, ablations, bootstrap confidence intervals and paired tests. I have retracted my own inflated numbers and would rather know.</li>
+    <li><b>8+ years in applied ML.</b> Shipped ML in agriculture, radiology and accessibility, and published in peer-reviewed journals along the way.</li>
+    <li><b>From hand-crafted features to foundation models.</b> Took one production vision stack from colour and shape features with gradient boosting to transformer and DINOv3 backbones across 10+ crops, then distilled them into fast production models.</li>
+    <li><b>Evaluation is the product.</b> Leakage-free splits, ablations, bootstrap confidence intervals and paired tests. I found a reported 0.967 Dice inflated by near-duplicate frames and rebuilt the test sets around it.</li>
     <li><b>I own the whole path.</b> Data and annotation, training, platform, release, model cards and the architecture decision records that explain why.</li>
   </ul>
 </section>
@@ -212,23 +212,24 @@
 
   <div class="entry">
     <div class="entry-head"><h3>AI Scientist · Croptimistic Technology</h3><span class="when">Apr 2024 – present</span></div>
-    <p class="where">Edmonton, Canada. Lead ML for SWAT CAM, a sprayer-mounted camera system for in-season crop analytics, covered by a 2026 U.S. patent.</p>
+    <p class="where">Edmonton, Canada. Lead ML for SWAT CAM, a sprayer-mounted camera system for in-season crop analytics; U.S. patent and AgTech Breakthrough Award for Precision Agriculture Solution of the Year, both 2026.</p>
     <ul>
-      <li>Own the ML roadmap for a system deployed on <b>1.5M+ acres</b> at <b>50M+ inferences/month</b>, from research through gated release.</li>
-      <li>Moved the vision stack from hand-crafted features to transformer and DINOv3 backbones: segmentation, plant and dense counting, detection and row detection (<b>96% IoU</b>) for 9 crops plus weed detection.</li>
+      <li>Own the ML roadmap for a system covering <b>1.5–2M acres a year</b> (4.5M+ to date) at <b>50–60M inferences/month</b>, from research through gated release.</li>
+      <li>Moved the vision stack from hand-crafted features to transformer and DINOv3 backbones: segmentation, plant and dense counting, detection and row detection (<b>96% IoU</b>) for 10+ crops plus kochia weed detection.</li>
       <li>Ran a 14-architecture segmentation benchmark that lifted boundary F1 <b>0.87 → 0.94</b> and halved weed confusion; ablations showed the training recipe mattered more than architecture, so production got a cheaper model at equal accuracy.</li>
-      <li>Distilled a 343M-parameter DINOv3 teacher into a deployable student; used SAM3 as a labelling teacher; <b>1.28×</b> inference speedup with torch.compile.</li>
+      <li>Distilled SAM3 into the production segmentation model with zero hand labels, cutting error <b>5×</b> on an unseen field (Dice <b>0.77 → 0.96</b>) and replacing weeks of manual annotation with 10 minutes of GPU time; a ViT-Large teacher distilled to a U-Net student ran <b>2.7×</b> faster (168 → 63 ms) at matching accuracy.</li>
+      <li>Profiled inference at GPU-kernel level (torch.profiler, Nsight Systems); bf16 halved GPU time at unchanged accuracy and torch.compile (<b>1.28×</b>) became the default; <b>7–12×</b> lower inference cost overall with distillation.</li>
       <li>Rebuilt evaluation on leakage-free splits (ORB + RANSAC grouping of same-ground frames), exposing a 0.967 Dice inflated by near-duplicates; added weed-aware metrics, bootstrap CIs, paired tests and frozen hashed test sets.</li>
-      <li>Built the ML platform (FastAPI, React, SQLAlchemy) for annotation, training, evaluation and model promotion, with content-hashed data and models on S3, MLflow/DVC tracking and Docker/SQS inference workers.</li>
-      <li>Built a learning-to-rank recommender for management-zone maps from Sentinel-2 and topography (top pick matches experts <b>76%</b> of the time) and a multimodal RAG over model outputs and millions of field images.</li>
+      <li>Built the ML platform as sole engineer (FastAPI, React, SQLAlchemy) for annotation, training, evaluation and model promotion, with content-hashed data and models on S3, MLflow/DVC tracking and Docker/SQS inference workers.</li>
+      <li>Built a learning-to-rank recommender for management-zone maps from Sentinel-2 embeddings, vegetation indices, and soil and topography layers: map comparison went from days to minutes (<b>76%</b> top-3, <b>88%</b> top-5 hit rate).</li>
     </ul>
   </div>
 
   <div class="entry">
     <div class="entry-head"><h3>ML Resident · Amii</h3><span class="when">Sep 2023 – Apr 2024</span></div>
-    <p class="where">Alberta Machine Intelligence Institute, Edmonton. Applied research residency placed with an agtech partner.</p>
+    <p class="where">Alberta Machine Intelligence Institute, Edmonton. Applied research residency placed with Croptimistic Technology, which hired me at the end of it.</p>
     <ul>
-      <li>Led plant counting for densely populated crops where plants are visually inseparable, from literature review to first production release: <b>87% R²</b> on plant density from remote-sensing imagery.</li>
+      <li>Led plant counting from sprayer-mounted camera imagery in densely seeded fields, where plants are visually inseparable, from literature review to first production release.</li>
       <li>Owned the experimentation pipeline and ran a cross-functional team of ML scientists, engineers and agronomists with a fast-prototyping loop.</li>
     </ul>
   </div>
@@ -237,16 +238,18 @@
     <div class="entry-head"><h3>ML Researcher · UAlberta Hospital, Radiology</h3><span class="when">Sep 2022 – Sep 2023</span></div>
     <p class="where">Edmonton, Canada.</p>
     <ul>
-      <li>Built and deployed a 3D volumetric segmentation pipeline (nnU-Net) for upper-airway and adenoid structures on ~500 CT scans, supervising annotation with radiologists.</li>
-      <li>Gradient-boosting classifier on 3D geometric features to grade severity and recommend surgery, shipped as a clinical decision-support tool.</li>
+      <li>Led 3D volumetric segmentation of the adenoid on ~500 CT scans, fine-tuning nnU-Net variants and redesigning loss functions to balance accuracy against inference time; reached <b>87.6% Dice</b> / 78% IoU and cut identification from minutes of expert review per scan to seconds.</li>
+      <li>Severity grading from gradient-based 3D geometric features (classification F1 <b>0.66 → 0.84</b>), delivered as a clinical decision-support tool for surgical recommendation.</li>
     </ul>
   </div>
 
   <div class="entry">
-    <div class="entry-head"><h3>Data Scientist · Journey Education</h3><span class="when">Jan 2022 – Sep 2022</span></div>
-    <p class="where">Edmonton, Canada.</p>
+    <div class="entry-head"><h3>AI Scientist &amp; Instructor · Journey Education</h3><span class="when">Jan 2022 – Sep 2022</span></div>
+    <p class="where">Concordia University, Montreal, Canada.</p>
     <ul>
       <li>NLP and behavioural analytics combining BERT sentiment with HCI signals (typing latency, interaction sequences) to surface UX friction for product decisions.</li>
+      <li>Layout studies drove redesigns that had students processing content <b>3–7×</b> faster, consistently across cohorts.</li>
+      <li>Taught and mentored 100+ students across cohorts of an advanced machine learning bootcamp.</li>
     </ul>
   </div>
 
@@ -263,25 +266,17 @@
   <h2>projects</h2>
 
   <div class="entry">
-    <div class="entry-head"><h3>Adaptive AI broadcasting platform</h3><span class="when">2026 – ongoing</span></div>
-    <p class="where">Multilingual content engine with per-creator voice models.</p>
+    <div class="entry-head"><h3>Finance Intel Agent</h3><span class="when">2026 – ongoing</span></div>
+    <p class="where">Personal project: an AI analyst for 10 companies across the AI supply chain, built on their SEC filings.</p>
     <ul>
-      <li>Agentic workflows plus RAG-based brand retrieval turn creator text into branded Persian and English content; usage produces preference pairs for PPO, DPO and KTO fine-tuning of per-creator models.</li>
+      <li>LLM pipeline that turns 8-K and 6-K filings into typed events (11 types) with schema-constrained decoding: F1 <b>0.95–0.96</b> on 14 held-out labelled filings.</li>
+      <li>Extracted 5 years of filings (742 filings, 1,689 events) for <b>$1.50</b> with batch inference; 98.0% of evidence quotes match their source word for word.</li>
+      <li>Agent tool-calling loop written from scratch, without a framework: step and cost limits, a check on the served model, tests with a scripted fake model, and a trace of every step.</li>
+      <li>Building now: a ranked morning digest with a fact checker that checks every number against the stored events, agent evals (task success, tool-call accuracy, cost per task, an LLM judge checked against hand labels) and prompt-injection defense.</li>
+      <li>Next: quantized open-weight models on a laptop GPU, RAG over annual reports with contrastive fine-tuning of the embedding model, QLoRA, DPO and GRPO fine-tuning, and a supply-chain knowledge graph.</li>
     </ul>
   </div>
 
-  <div class="entry">
-    <div class="entry-head"><h3>Mental health tracker, CBT support</h3><span class="when">2025 – in testing</span></div>
-    <p class="where">Local-first GenAI architecture.</p>
-    <ul>
-      <li>CBT-aligned conversations with RAG over clinical content, safety guardrails, evaluation pipelines and a longitudinal mood tracker; Qwen and Llama 3.2 fine-tuned with QLoRA.</li>
-    </ul>
-  </div>
-
-  <div class="entry">
-    <div class="entry-head"><h3>kernel-forge</h3><span class="when">2026 – ongoing</span></div>
-    <p class="where">Learning log: GPU kernels, C++ and ML fundamentals, worked from first principles.</p>
-  </div>
 </section>
 
 <section id="papers">
@@ -297,12 +292,12 @@
 <section id="skills">
   <h2>skills</h2>
   <dl class="skills">
-    <dt>vision</dt><dd>segmentation, detection, dense counting, row detection, 3D volumetric segmentation, distillation, ORB/RANSAC, OpenCV</dd>
-    <dt>models</dt><dd>DINOv2/v3, ViT, SAM3, ConvNeXt, SegFormer, DPT, U-Net, nnU-Net, RF-DETR, YOLO, FCOS, XGBoost, LightGBM</dd>
+    <dt>vision</dt><dd>semantic/instance segmentation, object detection, dense counting, row detection, 3D volumetric segmentation, knowledge distillation, feature matching (ORB, RANSAC), OpenCV</dd>
+    <dt>models</dt><dd>DINOv2/v3, ViT, SAM3, ConvNeXt, SegFormer, DPT, U-Net, nnU-Net, RF-DETR, YOLO, FCOS, XGBoost, LightGBM, CatBoost</dd>
     <dt>frameworks</dt><dd>PyTorch, timm, Hugging Face (PEFT, TRL), TensorFlow, scikit-learn, torch.compile, TensorRT</dd>
-    <dt>genai</dt><dd>LLMs, VLMs, multimodal RAG, agentic workflows, RLHF (PPO, DPO, KTO), QLoRA, LangChain, LlamaIndex, FAISS</dd>
+    <dt>genai</dt><dd>LLMs, agentic workflows, tool calling, structured outputs, LLM evaluation, batch inference, token cost analysis, tracing</dd>
     <dt>evaluation</dt><dd>ablations, leakage-free splits, bootstrap CIs, paired significance tests, slice-based error analysis</dd>
-    <dt>platform</dt><dd>Docker, Kubernetes, AWS (S3, SQS), Vertex AI, MLflow, DVC, Airflow, CI/CD, FastAPI, SQLAlchemy, pytest, uv</dd>
+    <dt>platform</dt><dd>Docker, AWS (S3, SQS), Vertex AI, MLflow, DVC, Optuna, FastAPI, SQLAlchemy, React, pytest, uv, Azure DevOps</dd>
     <dt>languages</dt><dd>Python, C++, SQL, TypeScript, CUDA</dd>
   </dl>
 </section>
@@ -312,7 +307,7 @@
   <ul class="edu">
     <li><b>MSc Computing Science</b>, University of Alberta · GPA 3.9/4.0</li>
     <li><b>MSc Computer Engineering</b>, Middle East Technical University · GPA 3.7/4.0</li>
-    <li><b>BSc Software Engineering</b>, Arak University</li>
+    <li><b>BSc Software Engineering</b>, Arak University · GPA 3.23/4.0</li>
   </ul>
 </section>
 
@@ -323,7 +318,7 @@
 
 <footer>
   <span>hand-written html, no framework · press <kbd>t</kbd> to switch theme</span>
-  <span>updated 2026-11-15 · <a href="https://github.com/erfan-khalaji/erfan-khalaji.github.io">source</a></span>
+  <span>updated 2026-12-07 · <a href="https://github.com/erfan-khalaji/erfan-khalaji.github.io">source</a></span>
 </footer>
 
 </div>
